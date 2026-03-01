@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Xavie Painting | Professional Painter Connecticut | Interior & Exterior CT</title>
+<meta name="description" content="Xavie Painting — elite professional painting contractor in Connecticut. Interior painting, exterior painting, pressure washing, window cleaning & housekeeping. Call (475) 225-7180."/>
+<meta name="keywords" content="painting contractor Connecticut, interior painter CT, exterior house painting CT, pressure washing Connecticut, window cleaning CT, local painter near me, residential painting CT"/>
+<meta name="robots" content="index, follow"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Xavie Painting","telephone":"+14752257180","description":"Professional painting contractor in Connecticut.","address":{"@type":"PostalAddress","addressRegion":"CT","addressCountry":"US"},"areaServed":"Connecticut"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Syne:wght@400;500;700;800&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --cream:     #faf7f2;
+  --cream2:    #f4ede0;
+  --cream3:    #ede4d3;
+  --white:     #ffffff;
+  --terra:     #c4614a;
+  --terra2:    #a84d38;
+  --sage:      #6b8f71;
+  --navy:      #1d2e3f;
+  --ink:       #2a2520;
+  --ink2:      #5a504a;
+  --ink3:      #8a7e76;
+  --border:    rgba(42,37,32,0.1);
+  --border2:   rgba(42,37,32,0.06);
+  --gold:      #c4935a;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Syne',sans-serif;
+  background:var(--cream);
+  color:var(--ink);
+  overflow-x:hidden;
+  cursor:none;
+}
+
+/* ── CURSOR ── */
+#cur{position:fixed;width:10px;height:10px;background:var(--terra);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width 0.3s,height 0.3s,background 0.3s;}
+#cur-ring{position:fixed;width:44px;height:44px;border:1.5px solid rgba(196,97,74,0.4);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width 0.45s cubic-bezier(0.16,1,0.3,1),height 0.45s cubic-bezier(0.16,1,0.3,1),border-color 0.3s;}
+.cur-hover #cur-ring{width:68px;height:68px;border-color:var(--terra);}
+.cur-hover #cur{width:5px;height:5px;}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  height:76px;padding:0 56px;
+  display:flex;align-items:center;justify-content:space-between;
+  transition:background 0.5s,box-shadow 0.5s,border-color 0.5s;
+  border-bottom:1px solid transparent;
+}
+nav.solid{
+  background:rgba(250,247,242,0.96);
+  backdrop-filter:blur(20px);
+  border-color:var(--border);
+  box-shadow:0 4px 40px rgba(42,37,32,0.06);
+}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;z-index:601;}
+.nav-logo-icon{
+  width:38px;height:38px;
+  border:1.5px solid var(--terra);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;
+}
+.nav-logo-icon::after{
+  content:'';position:absolute;
+  width:8px;height:8px;background:var(--terra);border-radius:50%;
+  bottom:6px;right:6px;
+}
+.nav-logo-text{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.35rem;font-weight:600;
+  color:var(--ink);letter-spacing:3px;text-transform:uppercase;
+}
+.nav-mid{display:flex;gap:40px;list-style:none;}
+.nav-mid a{font-size:0.72rem;letter-spacing:2px;text-transform:uppercase;color:var(--ink2);text-decoration:none;transition:color 0.2s;font-weight:700;}
+.nav-mid a:hover{color:var(--terra);}
+.nav-call{
+  background:var(--terra);color:var(--white);
+  padding:11px 26px;text-decoration:none;
+  font-size:0.72rem;letter-spacing:2px;text-transform:uppercase;font-weight:700;
+  display:flex;align-items:center;gap:8px;
+  transition:background 0.3s,transform 0.2s;
+  box-shadow:0 4px 20px rgba(196,97,74,0.25);
+  z-index:601;
+}
+.nav-call:hover{background:var(--terra2);transform:translateY(-1px);box-shadow:0 8px 28px rgba(196,97,74,0.35);}
+
+/* ── HAMBURGER ── */
+.ham{
+  display:none;
+  flex-direction:column;justify-content:center;align-items:center;
+  gap:6px;width:44px;height:44px;
+  background:none;border:1.5px solid var(--border);
+  cursor:pointer;z-index:601;
+  transition:border-color 0.2s;
+  flex-shrink:0;
+}
+.ham:hover{border-color:var(--terra);}
+.ham span{
+  display:block;width:20px;height:1.5px;
+  background:var(--ink);border-radius:2px;
+  transition:transform 0.35s cubic-bezier(0.76,0,0.24,1),opacity 0.2s,background 0.2s;
+  transform-origin:center;
+}
+.ham.open span:nth-child(1){transform:translateY(7.5px) rotate(45deg);background:var(--terra);}
+.ham.open span:nth-child(2){opacity:0;transform:scaleX(0);}
+.ham.open span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg);background:var(--terra);}
+
+/* ── MOBILE MENU OVERLAY ── */
+.mobile-menu{
+  position:fixed;inset:0;z-index:600;
+  background:var(--cream);
+  display:flex;flex-direction:column;
+  padding:96px 36px 48px;
+  transform:translateX(100%);
+  transition:transform 0.5s cubic-bezier(0.76,0,0.24,1);
+  overflow-y:auto;
+}
+.mobile-menu.open{transform:translateX(0);}
+.mob-nav-list{list-style:none;display:flex;flex-direction:column;gap:0;flex:1;}
+.mob-nav-list li{border-bottom:1px solid var(--border);}
+.mob-nav-list a{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:22px 0;
+  font-family:'Cormorant Garamond',serif;
+  font-size:2rem;font-weight:300;
+  color:var(--ink);text-decoration:none;
+  transition:color 0.2s;
+  letter-spacing:-0.5px;
+}
+.mob-nav-list a:hover{color:var(--terra);}
+.mob-nav-list a span{font-size:1.2rem;color:var(--terra);opacity:0.5;}
+.mob-call{
+  margin-top:40px;
+  background:var(--terra);color:var(--white);
+  padding:18px 28px;text-align:center;
+  font-size:0.82rem;letter-spacing:2px;text-transform:uppercase;font-weight:700;
+  text-decoration:none;display:block;
+  box-shadow:0 6px 24px rgba(196,97,74,0.3);
+}
+.mob-footer{
+  margin-top:24px;
+  font-size:0.7rem;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--ink3);text-align:center;
+}
+
+/* ── HERO ── */
+#hero{
+  min-height:100svh;
+  background:var(--cream);
+  position:relative;overflow:hidden;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:0 56px 80px;
+}
+
+/* big brushstroke bg shape */
+.hero-blob{
+  position:absolute;
+  top:-10%;right:-8%;
+  width:65%;height:110%;
+  background:linear-gradient(145deg,var(--cream2) 0%,var(--cream3) 60%,rgba(237,228,211,0.3) 100%);
+  border-radius:40% 60% 55% 45% / 50% 40% 60% 50%;
+  z-index:0;
+  animation:blobFloat 12s ease-in-out infinite alternate;
+}
+@keyframes blobFloat{
+  from{border-radius:40% 60% 55% 45% / 50% 40% 60% 50%;transform:scale(1);}
+  to{border-radius:55% 45% 40% 60% / 40% 60% 50% 50%;transform:scale(1.02);}
+}
+
+/* paint drip decoration */
+.drip-wrap{
+  position:absolute;top:0;right:14%;
+  display:flex;gap:28px;
+  z-index:1;pointer-events:none;
+}
+.drip{
+  width:3px;border-radius:0 0 4px 4px;
+  background:linear-gradient(to bottom,var(--terra),transparent);
+  transform-origin:top;
+}
+.drip-1{height:160px;opacity:0.25;animation:drip1 4s 0.2s ease-out both;}
+.drip-2{height:220px;opacity:0.18;animation:drip1 4s 0.5s ease-out both;}
+.drip-3{height:130px;opacity:0.22;animation:drip1 4s 0.8s ease-out both;}
+.drip-4{height:190px;opacity:0.15;animation:drip1 4s 1.1s ease-out both;}
+@keyframes drip1{from{transform:scaleY(0);}to{transform:scaleY(1);}}
+
+/* floating paint swatch cards */
+.swatch-float{
+  position:absolute;
+  z-index:2;pointer-events:none;
+}
+.sf-1{top:18%;right:8%;width:90px;height:120px;background:var(--terra);opacity:0.85;transform:rotate(4deg);animation:swatchFloat 6s 0.5s ease-in-out infinite alternate;}
+.sf-2{top:36%;right:20%;width:64px;height:84px;background:var(--sage);opacity:0.7;transform:rotate(-6deg);animation:swatchFloat 7s 1s ease-in-out infinite alternate;}
+.sf-3{top:55%;right:12%;width:52px;height:68px;background:var(--navy);opacity:0.6;transform:rotate(2deg);animation:swatchFloat 5s 1.5s ease-in-out infinite alternate;}
+.sf-4{top:24%;right:30%;width:44px;height:58px;background:var(--gold);opacity:0.6;transform:rotate(-3deg);animation:swatchFloat 8s 0.2s ease-in-out infinite alternate;}
+@keyframes swatchFloat{from{transform:translateY(0) rotate(4deg);}to{transform:translateY(-12px) rotate(5deg);}}
+.sf-2{--rot:-6deg;}@keyframes swatchFloat2{from{transform:translateY(0) rotate(-6deg);}to{transform:translateY(-10px) rotate(-5deg);}}
+
+/* ghost bg letter */
+.hero-ghost{
+  position:absolute;
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(200px,28vw,400px);
+  font-weight:300;
+  color:transparent;
+  -webkit-text-stroke:1px rgba(196,97,74,0.07);
+  top:50%;left:-2%;
+  transform:translateY(-50%);
+  pointer-events:none;z-index:0;
+  letter-spacing:-8px;
+  white-space:nowrap;
+}
+
+.hero-content{
+  position:relative;z-index:3;
+  display:grid;grid-template-columns:1fr 380px;
+  align-items:flex-end;gap:56px;
+}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:12px;
+  font-size:0.7rem;letter-spacing:4px;text-transform:uppercase;
+  color:var(--terra);font-weight:700;margin-bottom:28px;
+  opacity:0;animation:up 0.8s 0.3s both;
+}
+.hero-eyebrow span{width:36px;height:1px;background:var(--terra);display:block;}
+.hero-h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(72px,10vw,144px);
+  font-weight:300;line-height:0.88;
+  letter-spacing:-3px;color:var(--ink);
+  opacity:0;animation:up 1s 0.5s both;
+}
+.hero-h1 .ital{font-style:italic;color:var(--terra);}
+.hero-h1 .light{font-weight:300;opacity:0.35;}
+
+.hero-right{
+  padding-bottom:8px;
+  opacity:0;animation:up 0.9s 0.8s both;
+}
+.hero-desc{
+  font-size:0.9rem;line-height:1.9;color:var(--ink2);
+  border-left:2.5px solid var(--terra);
+  padding-left:18px;margin-bottom:32px;
+}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:40px;}
+.btn-solid{
+  background:var(--terra);color:var(--white);
+  padding:14px 30px;font-size:0.75rem;
+  letter-spacing:2px;text-transform:uppercase;font-weight:700;
+  text-decoration:none;display:inline-flex;align-items:center;gap:8px;
+  box-shadow:0 6px 24px rgba(196,97,74,0.3);
+  transition:all 0.3s;position:relative;overflow:hidden;
+}
+.btn-solid::after{
+  content:'';position:absolute;inset:0;
+  background:var(--navy);
+  transform:translateY(100%);
+  transition:transform 0.4s cubic-bezier(0.76,0,0.24,1);
+}
+.btn-solid:hover::after{transform:translateY(0);}
+.btn-solid span{position:relative;z-index:1;}
+.btn-out{
+  border:1.5px solid var(--border);color:var(--ink2);
+  padding:14px 28px;font-size:0.75rem;
+  letter-spacing:2px;text-transform:uppercase;font-weight:700;
+  text-decoration:none;transition:all 0.3s;
+}
+.btn-out:hover{border-color:var(--terra);color:var(--terra);}
+.hero-pills{display:flex;gap:10px;flex-wrap:wrap;}
+.pill{
+  background:var(--white);
+  border:1px solid var(--border);
+  padding:7px 14px;font-size:0.66rem;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--ink2);font-weight:700;
+  box-shadow:0 2px 8px rgba(42,37,32,0.04);
+}
+
+/* ── TICKER ── */
+.ticker{overflow:hidden;padding:18px 0;background:var(--ink);white-space:nowrap;}
+.ticker-track{display:inline-flex;animation:tick 26s linear infinite;}
+.ticker-track:hover{animation-play-state:paused;}
+@keyframes tick{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+.tick-item{
+  display:inline-flex;align-items:center;gap:16px;padding:0 28px;
+  font-size:0.7rem;letter-spacing:3px;text-transform:uppercase;font-weight:700;
+  color:rgba(250,247,242,0.55);
+}
+.tick-dot{color:var(--terra);font-size:0.45rem;}
+
+/* ── SERVICES ── */
+#services{padding:130px 56px;background:var(--white);}
+.s-header{
+  display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;
+  margin-bottom:80px;
+}
+.eyebrow{font-size:0.7rem;letter-spacing:4px;text-transform:uppercase;color:var(--terra);font-weight:700;display:flex;align-items:center;gap:12px;margin-bottom:16px;}
+.eyebrow::before{content:'';width:28px;height:1px;background:var(--terra);}
+.section-h2{font-family:'Cormorant Garamond',serif;font-size:clamp(40px,5vw,72px);font-weight:300;color:var(--ink);line-height:0.95;letter-spacing:-1px;}
+.section-h2 em{font-style:italic;color:var(--terra);}
+.section-h2 .faint{opacity:0.25;}
+.s-desc{font-size:0.88rem;line-height:1.9;color:var(--ink2);align-self:end;}
+
+/* services mosaic */
+.svcs{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;}
+.svc{
+  background:var(--cream);
+  padding:52px 44px;position:relative;overflow:hidden;
+  transition:background 0.35s,transform 0.35s;
+  border:1px solid transparent;
+}
+.svc::before{
+  content:'';position:absolute;left:0;bottom:0;right:0;height:3px;
+  background:var(--terra);transform:scaleX(0);transform-origin:left;
+  transition:transform 0.4s cubic-bezier(0.4,0,0.2,1);
+}
+.svc:hover{background:var(--white);transform:translateY(-3px);border-color:var(--border);box-shadow:0 12px 48px rgba(42,37,32,0.08);}
+.svc:hover::before{transform:scaleX(1);}
+.svc:hover .svc-arr{gap:14px;}
+.svc-big{grid-column:1/3;background:var(--ink);}
+.svc-big:hover{background:#1f1b16;border-color:rgba(196,97,74,0.3);}
+.svc-big .svc-name{color:var(--cream);}
+.svc-big .svc-body{color:rgba(250,247,242,0.55);}
+.svc-big .svc-arr{color:rgba(250,247,242,0.4);}
+.svc-big .svc-ibox{border-color:rgba(250,247,242,0.12);}
+.svc-big:hover .svc-ibox{border-color:var(--terra);}
+.svc-n{
+  font-family:'Cormorant Garamond',serif;
+  font-size:5rem;font-weight:300;
+  color:rgba(42,37,32,0.04);
+  position:absolute;top:20px;right:32px;line-height:1;
+  transition:color 0.3s;
+}
+.svc-big .svc-n{color:rgba(250,247,242,0.04);}
+.svc:hover .svc-n{color:rgba(196,97,74,0.08);}
+.svc-ibox{width:50px;height:50px;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:24px;transition:border-color 0.3s,background 0.3s;}
+.svc:hover .svc-ibox{border-color:var(--terra);background:rgba(196,97,74,0.05);}
+.svc-name{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:400;color:var(--ink);margin-bottom:12px;}
+.svc-body{font-size:0.84rem;line-height:1.85;color:var(--ink2);}
+.svc-arr{display:inline-flex;align-items:center;gap:8px;margin-top:24px;font-size:0.7rem;letter-spacing:2px;text-transform:uppercase;font-weight:700;color:var(--terra);transition:gap 0.3s;}
+
+/* ── PROJECTS HORIZONTAL ── */
+#projects{padding:130px 0 0;background:var(--cream);}
+.proj-hd{padding:0 56px;display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:60px;}
+.drag-hint{display:flex;align-items:center;gap:10px;font-size:0.68rem;letter-spacing:3px;text-transform:uppercase;color:var(--ink3);}
+.drag-hint svg{animation:nudge 1.6s ease-in-out infinite alternate;}
+@keyframes nudge{from{transform:translateX(0);}to{transform:translateX(8px);}}
+
+.proj-scroll-area{overflow:hidden;position:relative;padding-bottom:60px;}
+.proj-scroll-area::after{
+  content:'';position:absolute;right:0;top:0;bottom:60px;width:160px;
+  background:linear-gradient(to left,var(--cream),transparent);
+  pointer-events:none;z-index:2;
+}
+.proj-track{
+  display:flex;gap:4px;padding:0 56px;
+  overflow-x:auto;scroll-snap-type:x mandatory;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;cursor:grab;user-select:none;
+}
+.proj-track:active{cursor:grabbing;}
+.proj-track::-webkit-scrollbar{display:none;}
+
+.pcard{
+  flex:0 0 400px;height:520px;
+  background:var(--white);
+  scroll-snap-align:start;
+  position:relative;overflow:hidden;
+  transition:transform 0.5s cubic-bezier(0.16,1,0.3,1),box-shadow 0.5s;
+}
+.pcard:hover{transform:scale(1.02);box-shadow:0 24px 64px rgba(42,37,32,0.14);}
+.pcard-inner{position:absolute;inset:0;transition:transform 0.7s cubic-bezier(0.16,1,0.3,1);}
+.pcard:hover .pcard-inner{transform:scale(1.06);}
+
+/* CSS room art for project cards */
+.room{position:absolute;inset:0;display:flex;align-items:flex-end;}
+.room-bg{position:absolute;inset:0;}
+.room-floor{position:absolute;bottom:0;left:0;right:0;height:22%;}
+.room-left-wall{position:absolute;top:0;left:0;bottom:22%;width:18%;clip-path:polygon(0 0,100% 8%,100% 100%,0 100%);}
+.room-baseboard{position:absolute;bottom:22%;left:0;right:0;height:3%;background:rgba(255,255,255,0.15);}
+.room-skirting{position:absolute;bottom:22%;left:0;width:18%;height:22%;clip-path:polygon(0 0,100% 0,100% 100%,0 100%);}
+
+.rc1 .room-bg{background:linear-gradient(160deg,#f5ddd0 0%,#e8c4ac 100%);}
+.rc1 .room-floor{background:linear-gradient(180deg,#c8a882,#b89060);}
+.rc1 .room-left-wall{background:linear-gradient(180deg,#d4a890,#c89070);}
+
+.rc2 .room-bg{background:linear-gradient(160deg,#d8e8d4 0%,#b8d4b0 100%);}
+.rc2 .room-floor{background:linear-gradient(180deg,#9cb890,#849c78);}
+.rc2 .room-left-wall{background:linear-gradient(180deg,#b4ccac,#9ab89e);}
+
+.rc3 .room-bg{background:linear-gradient(160deg,#dce4f0 0%,#b8c8e4 100%);}
+.rc3 .room-floor{background:linear-gradient(180deg,#90a0bc,#7888a0);}
+.rc3 .room-left-wall{background:linear-gradient(180deg,#bcc8dc,#a0b0c8);}
+
+.rc4 .room-bg{background:linear-gradient(160deg,#f0e8d8 0%,#dcd0b8 100%);}
+.rc4 .room-floor{background:linear-gradient(180deg,#b8a880,#a09060);}
+.rc4 .room-left-wall{background:linear-gradient(180deg,#ccc0a0,#b4a880);}
+
+.rc5 .room-bg{background:linear-gradient(160deg,#e8d8f0 0%,#d0b8e0 100%);}
+.rc5 .room-floor{background:linear-gradient(180deg,#a888b8,#9070a0);}
+.rc5 .room-left-wall{background:linear-gradient(180deg,#c8b0d4,#b098c0);}
+
+/* Furniture silhouettes inside cards */
+.furn{position:absolute;bottom:22%;left:50%;transform:translateX(-50%);}
+.sofa{width:120px;height:40px;background:rgba(0,0,0,0.12);border-radius:4px 4px 0 0;position:relative;}
+.sofa::before{content:'';position:absolute;bottom:-8px;left:4px;right:4px;height:8px;background:rgba(0,0,0,0.18);border-radius:0 0 3px 3px;}
+.sofa::after{content:'';position:absolute;top:-20px;left:8px;right:8px;height:20px;background:rgba(0,0,0,0.08);border-radius:4px 4px 0 0;}
+.easel{width:2px;height:80px;background:rgba(0,0,0,0.2);position:absolute;bottom:22%;left:30%;}
+.easel::before{content:'';position:absolute;top:10px;left:-20px;right:-20px;height:2px;background:rgba(0,0,0,0.15);transform:rotate(0deg);}
+.canvas-sq{width:40px;height:32px;background:rgba(255,255,255,0.5);position:absolute;top:8px;left:-19px;}
+.plant{width:20px;height:50px;background:rgba(80,140,80,0.3);border-radius:50% 50% 0 0;position:absolute;bottom:22%;right:20%;}
+.lamp{width:4px;height:60px;background:rgba(0,0,0,0.12);position:absolute;bottom:22%;right:30%;}
+.lamp::before{content:'';position:absolute;top:0;left:-12px;right:-12px;height:16px;background:rgba(255,220,100,0.3);border-radius:50%;}
+
+.pcard-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(42,37,32,0.88) 0%,rgba(42,37,32,0.1) 55%,transparent 100%);z-index:2;}
+.pcard-badge{
+  position:absolute;top:24px;right:24px;z-index:3;
+  background:rgba(250,247,242,0.9);backdrop-filter:blur(8px);
+  padding:5px 12px;font-size:0.62rem;letter-spacing:2px;text-transform:uppercase;
+  color:var(--ink);font-weight:700;
+}
+.pcard-info{
+  position:absolute;bottom:0;left:0;right:0;padding:32px;z-index:3;
+  transform:translateY(4px);transition:transform 0.4s;
+}
+.pcard:hover .pcard-info{transform:translateY(0);}
+.pcard-tag{font-size:0.62rem;letter-spacing:3px;text-transform:uppercase;color:var(--terra);font-weight:700;margin-bottom:6px;}
+.pcard-name{font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:400;color:var(--cream);line-height:1.05;margin-bottom:6px;}
+.pcard-loc{font-size:0.7rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(250,247,242,0.45);}
+
+/* Add your project card */
+.pcard-cta{
+  flex:0 0 320px;height:520px;
+  background:var(--terra);scroll-snap-align:start;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:20px;padding:48px;
+  transition:background 0.3s;
+}
+.pcard-cta:hover{background:var(--terra2);}
+.pcard-cta-icon{width:64px;height:64px;border:2px solid rgba(255,255,255,0.3);display:flex;align-items:center;justify-content:center;font-size:1.8rem;}
+.pcard-cta-text{font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--white);text-align:center;line-height:1.1;font-style:italic;}
+.pcard-cta-btn{font-size:0.68rem;letter-spacing:2px;text-transform:uppercase;font-weight:700;color:var(--white);text-decoration:none;border:1.5px solid rgba(255,255,255,0.4);padding:12px 24px;transition:all 0.3s;}
+.pcard-cta-btn:hover{background:rgba(255,255,255,0.15);}
+
+.proj-prog{padding:24px 56px 60px;display:flex;align-items:center;gap:20px;}
+.prog-line{flex:1;height:2px;background:var(--border);position:relative;border-radius:1px;overflow:hidden;}
+.prog-fill{position:absolute;left:0;top:0;bottom:0;width:0%;background:var(--terra);border-radius:1px;transition:width 0.1s;}
+.prog-txt{font-size:0.65rem;letter-spacing:2px;text-transform:uppercase;color:var(--ink3);white-space:nowrap;}
+
+/* ── TESTIMONIALS ── */
+#testimonials{padding:130px 56px;background:var(--cream2);}
+.testi-layout{
+  display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;
+  margin-top:72px;
+}
+.tcard{
+  background:var(--white);
+  padding:52px 44px;
+  position:relative;overflow:hidden;
+  transition:transform 0.4s cubic-bezier(0.16,1,0.3,1),box-shadow 0.4s;
+}
+.tcard:hover{transform:translateY(-6px);box-shadow:0 20px 60px rgba(42,37,32,0.1);}
+.tcard:nth-child(2){margin-top:40px;}
+.tcard:nth-child(3){margin-top:80px;}
+.tcard-qmark{
+  position:absolute;top:16px;left:28px;
+  font-family:'Cormorant Garamond',serif;font-size:7rem;line-height:0.8;font-style:italic;
+  color:rgba(196,97,74,0.07);pointer-events:none;
+}
+.tcard-stars{display:flex;gap:3px;margin-bottom:20px;}
+.tcard-star{color:var(--terra);font-size:0.85rem;}
+.tcard-text{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.2rem;line-height:1.7;
+  color:var(--ink);font-style:italic;margin-bottom:28px;
+}
+.tcard-author{display:flex;align-items:center;gap:14px;border-top:1px solid var(--border);padding-top:22px;}
+.tcard-av{
+  width:42px;height:42px;flex-shrink:0;
+  background:linear-gradient(135deg,var(--terra),var(--gold));
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--white);font-weight:600;
+}
+.tcard-name{font-size:0.8rem;font-weight:700;color:var(--ink);letter-spacing:0.5px;}
+.tcard-loc{font-size:0.68rem;color:var(--ink3);letter-spacing:1px;text-transform:uppercase;margin-top:2px;}
+.tcard-svc{margin-left:auto;font-size:0.6rem;letter-spacing:2px;text-transform:uppercase;color:var(--terra);font-weight:700;border:1px solid rgba(196,97,74,0.25);padding:4px 10px;}
+
+/* ── ABOUT ── */
+#about{
+  padding:130px 56px;
+  background:var(--white);
+  display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:center;
+}
+.about-visual{position:relative;}
+.about-main-card{
+  width:100%;aspect-ratio:4/5;
+  background:var(--cream2);
+  position:relative;overflow:hidden;
+  box-shadow:0 32px 80px rgba(42,37,32,0.12);
+}
+/* painted wall interior art */
+.awall{position:absolute;inset:28px;background:var(--cream3);}
+.awall-left{position:absolute;left:0;top:0;bottom:0;width:42%;background:linear-gradient(160deg,rgba(196,97,74,0.9),rgba(168,77,56,0.8));}
+.awall-light{position:absolute;inset:0;background:radial-gradient(ellipse 60% 60% at 65% 40%,rgba(255,255,255,0.15),transparent);}
+.awall-baseboard{position:absolute;bottom:0;left:0;right:0;height:36px;background:rgba(42,37,32,0.06);}
+.about-accent-strip{position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(to bottom,var(--terra),var(--gold));}
+.about-corner-badge{
+  position:absolute;bottom:-20px;right:-20px;
+  width:130px;height:130px;
+  background:var(--ink);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  box-shadow:0 12px 40px rgba(42,37,32,0.2);
+}
+.acb-num{font-family:'Cormorant Garamond',serif;font-size:3rem;color:var(--cream);font-weight:300;line-height:1;}
+.acb-text{font-size:0.58rem;letter-spacing:2px;text-transform:uppercase;color:var(--ink3);text-align:center;line-height:1.5;}
+.about-float-tag{
+  position:absolute;top:28px;left:-16px;
+  background:var(--terra);
+  padding:10px 20px;
+  font-size:0.62rem;letter-spacing:2px;text-transform:uppercase;font-weight:700;
+  color:var(--white);
+  box-shadow:0 4px 20px rgba(196,97,74,0.3);
+}
+
+.about-quote{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.5rem,2.5vw,2.2rem);
+  font-weight:300;font-style:italic;line-height:1.45;
+  color:var(--ink);margin-bottom:28px;
+}
+.about-quote strong{font-style:normal;font-weight:600;color:var(--terra);}
+.about-p{font-size:0.88rem;line-height:1.9;color:var(--ink2);margin-bottom:36px;}
+.checks{display:flex;flex-direction:column;gap:14px;margin-bottom:40px;}
+.chk{display:flex;align-items:center;gap:14px;font-size:0.82rem;color:var(--ink2);}
+.chk-icon{width:26px;height:26px;flex-shrink:0;background:rgba(196,97,74,0.08);border:1.5px solid var(--terra);display:flex;align-items:center;justify-content:center;font-size:0.65rem;color:var(--terra);font-weight:700;}
+
+/* ── AREAS ── */
+#areas{
+  padding:130px 56px;
+  background:var(--cream);
+  display:grid;grid-template-columns:1fr 1.4fr;gap:80px;align-items:start;
+}
+.areas-sticky{position:sticky;top:96px;}
+.areas-body{font-size:0.88rem;line-height:1.9;color:var(--ink2);margin:16px 0 36px;}
+.call-box{
+  background:var(--ink);
+  padding:28px 32px;
+  border-left:4px solid var(--terra);
+  display:inline-block;
+}
+.call-box-label{font-size:0.62rem;letter-spacing:3px;text-transform:uppercase;color:var(--ink3);font-weight:700;margin-bottom:8px;}
+.call-box-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2rem;color:var(--cream);text-decoration:none;font-weight:300;
+  display:block;transition:color 0.2s;
+}
+.call-box-num:hover{color:var(--terra);}
+.areas-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;}
+.acell{
+  background:var(--white);padding:18px 20px;
+  font-size:0.78rem;font-weight:700;letter-spacing:0.5px;color:var(--ink2);
+  border-bottom:2.5px solid transparent;
+  transition:all 0.25s;text-align:center;
+}
+.acell:hover{background:var(--terra);color:var(--white);border-color:var(--terra);}
+
+/* ── CTA FINALE ── */
+#finale{
+  padding:160px 56px;
+  background:var(--ink);
+  text-align:center;
+  position:relative;overflow:hidden;
+}
+.finale-bg-blob{
+  position:absolute;top:-20%;left:50%;transform:translateX(-50%);
+  width:80%;height:140%;
+  background:radial-gradient(ellipse 70% 60% at 50% 60%,rgba(196,97,74,0.08) 0%,transparent 70%);
+  pointer-events:none;
+}
+.finale-ghost{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(140px,22vw,320px);font-weight:300;
+  color:transparent;-webkit-text-stroke:1px rgba(250,247,242,0.04);
+  pointer-events:none;white-space:nowrap;letter-spacing:-6px;
+}
+.finale-ey{
+  display:inline-flex;align-items:center;gap:12px;
+  font-size:0.68rem;letter-spacing:4px;text-transform:uppercase;
+  color:var(--terra);font-weight:700;margin-bottom:24px;
+}
+.finale-ey::before,.finale-ey::after{content:'';width:36px;height:1px;background:var(--terra);}
+.finale-h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(52px,8vw,116px);font-weight:300;
+  color:var(--cream);letter-spacing:-3px;line-height:0.9;
+  margin-bottom:16px;position:relative;z-index:1;
+}
+.finale-h2 em{font-style:italic;color:var(--terra);}
+.finale-sub{font-size:0.88rem;color:var(--ink3);letter-spacing:2px;margin-bottom:48px;text-transform:uppercase;position:relative;z-index:1;}
+.finale-phone{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2.4rem,5vw,5.5rem);
+  color:var(--cream);text-decoration:none;font-weight:300;letter-spacing:-2px;
+  display:block;margin-bottom:44px;transition:color 0.2s;
+  position:relative;z-index:1;
+}
+.finale-phone:hover{color:var(--terra);}
+.finale-btns{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;position:relative;z-index:1;}
+.btn-terra{background:var(--terra);color:var(--white);padding:15px 34px;font-size:0.75rem;letter-spacing:2px;text-transform:uppercase;font-weight:700;text-decoration:none;transition:all 0.3s;box-shadow:0 6px 24px rgba(196,97,74,0.3);}
+.btn-terra:hover{background:rgba(196,97,74,0.85);transform:translateY(-2px);}
+.btn-outline-light{border:1.5px solid rgba(250,247,242,0.2);color:rgba(250,247,242,0.6);padding:15px 32px;font-size:0.75rem;letter-spacing:2px;text-transform:uppercase;font-weight:700;text-decoration:none;transition:all 0.3s;}
+.btn-outline-light:hover{border-color:var(--terra);color:var(--terra);}
+
+/* ── FOOTER ── */
+footer{background:var(--cream2);padding:72px 56px 40px;border-top:1px solid var(--border);}
+.foot-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:56px;padding-bottom:56px;border-bottom:1px solid var(--border);margin-bottom:32px;}
+.foot-brand{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:600;color:var(--ink);letter-spacing:3px;text-transform:uppercase;margin-bottom:14px;}
+.foot-tag{font-size:0.82rem;line-height:1.8;color:var(--ink2);max-width:260px;}
+.foot-col-hd{font-size:0.62rem;letter-spacing:3px;text-transform:uppercase;color:var(--terra);font-weight:700;margin-bottom:20px;}
+.foot-list{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.foot-list a{font-size:0.82rem;color:var(--ink2);text-decoration:none;transition:color 0.2s;}
+.foot-list a:hover{color:var(--terra);}
+.foot-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
+.foot-copy{font-size:0.72rem;color:var(--ink3);}
+.foot-seo{font-size:0.62rem;color:rgba(42,37,32,0.25);text-align:right;line-height:1.7;max-width:560px;}
+.ig-btn{display:inline-flex;align-items:center;gap:8px;font-size:0.7rem;letter-spacing:2px;text-transform:uppercase;font-weight:700;color:var(--ink2);text-decoration:none;border:1.5px solid var(--border);padding:9px 18px;transition:all 0.25s;margin-top:20px;}
+.ig-btn:hover{border-color:var(--terra);color:var(--terra);}
+
+/* ── ANIMATIONS ── */
+@keyframes up{from{opacity:0;transform:translateY(40px);}to{opacity:1;transform:translateY(0);}}
+.r{opacity:0;transform:translateY(36px);transition:opacity 0.85s cubic-bezier(0.16,1,0.3,1),transform 0.85s cubic-bezier(0.16,1,0.3,1);}
+.r.on{opacity:1;transform:none;}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}.d5{transition-delay:.5s}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1100px){
+  .hero-content{grid-template-columns:1fr;}
+  .s-header{grid-template-columns:1fr;}
+  .svcs{grid-template-columns:1fr 1fr;}
+  .svc-big{grid-column:1/3;}
+  #about{grid-template-columns:1fr;}
+  .testi-layout{grid-template-columns:1fr 1fr;}
+  .tcard:nth-child(3){display:none;}
+  .foot-top{grid-template-columns:1fr 1fr;}
+  #areas{grid-template-columns:1fr;}
+  .areas-sticky{position:static;}
+}
+
+@media(max-width:768px){
+  /* disable custom cursor on touch */
+  #cur,#c-ring{display:none;}
+  body{cursor:auto;}
+
+  /* NAV */
+  nav{padding:0 20px;height:68px;}
+  .nav-mid{display:none !important;}
+  .nav-call{display:none;}
+  .ham{display:flex;}
+
+  /* HERO */
+  #hero{padding:0 20px 60px;min-height:100svh;}
+  .hero-content{grid-template-columns:1fr;gap:28px;padding-bottom:0;}
+  .hero-h1{font-size:clamp(48px,13vw,80px);letter-spacing:-1px;line-height:0.9;}
+  .hero-eyebrow{font-size:0.62rem;margin-bottom:20px;}
+  .hero-desc{font-size:0.86rem;}
+  .hero-btns{flex-direction:column;gap:10px;}
+  .btn-solid,.btn-out{width:100%;justify-content:center;text-align:center;}
+  .hero-pills{gap:8px;}
+  .pill{font-size:0.6rem;padding:6px 10px;}
+  .drip-wrap,.swatch-float{display:none;}
+  .hero-ghost{font-size:120px;left:-5%;}
+
+  /* SECTIONS padding */
+  #services,#about,#testimonials,#areas,#finale,footer{padding-left:20px;padding-right:20px;}
+  #services,#about,#testimonials,#areas,#finale{padding-top:80px;padding-bottom:80px;}
+
+  /* SERVICES */
+  .s-header{margin-bottom:40px;}
+  .section-h2{font-size:clamp(36px,9vw,56px);letter-spacing:-0.5px;}
+  .svcs{grid-template-columns:1fr;gap:3px;}
+  .svc-big{grid-column:1;}
+  .svc{padding:36px 28px;}
+
+  /* PROJECTS */
+  #projects{padding-top:80px;}
+  .proj-hd{padding:0 20px;flex-direction:column;align-items:flex-start;gap:16px;margin-bottom:40px;}
+  .proj-track{padding:0 20px;gap:12px;}
+  .proj-scroll-area::after{width:80px;}
+  .pcard{flex:0 0 85vw;height:460px;}
+  .pcard-cta{flex:0 0 85vw;height:460px;}
+  .proj-prog{padding:16px 20px 48px;}
+
+  /* TESTIMONIALS */
+  .testi-layout{grid-template-columns:1fr;gap:3px;}
+  .tcard:nth-child(2),.tcard:nth-child(3){margin-top:0;display:block;}
+  .tcard{padding:36px 28px;}
+
+  /* ABOUT */
+  #about{gap:48px;}
+  .about-corner-badge{width:100px;height:100px;bottom:-16px;right:-12px;}
+  .acb-num{font-size:2.2rem;}
+  .about-p{font-size:0.84rem;}
+  .checks{gap:12px;}
+
+  /* AREAS */
+  .areas-grid{grid-template-columns:1fr 1fr;}
+  .acell{padding:14px 12px;font-size:0.72rem;}
+
+  /* FINALE */
+  #finale{padding-top:100px;padding-bottom:100px;}
+  .finale-h2{letter-spacing:-2px;}
+  .finale-phone{font-size:clamp(2rem,8vw,3.5rem);letter-spacing:-1px;}
+  .finale-btns{flex-direction:column;align-items:center;}
+  .btn-terra,.btn-outline-light{width:100%;text-align:center;justify-content:center;}
+
+  /* FOOTER */
+  footer{padding:56px 20px 32px;}
+  .foot-top{grid-template-columns:1fr;gap:36px;}
+  .foot-bottom{flex-direction:column;align-items:flex-start;gap:10px;}
+  .foot-seo{text-align:left;max-width:100%;}
+
+  /* TICKER */
+  .tick-item{font-size:0.62rem;padding:0 20px;}
+}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="c-ring" id="cur-ring"></div>
+
+<!-- MOBILE MENU OVERLAY -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mob-close" id="mobClose" aria-label="Close menu" onclick="closeMenu()">
+    <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="2" y1="2" x2="20" y2="20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      <line x1="20" y1="2" x2="2" y2="20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+  </button>
+  <ul class="mob-nav-list">
+    <li><a href="#services" onclick="closeMenu()">Services <span>→</span></a></li>
+    <li><a href="#projects" onclick="closeMenu()">Projects <span>→</span></a></li>
+    <li><a href="#about" onclick="closeMenu()">About <span>→</span></a></li>
+    <li><a href="#testimonials" onclick="closeMenu()">Reviews <span>→</span></a></li>
+    <li><a href="#areas" onclick="closeMenu()">CT Areas <span>→</span></a></li>
+  </ul>
+  <a class="mob-call" href="tel:+14752257180">📞 Call (475) 225-7180 — Free Estimate</a>
+  <p class="mob-footer">Licensed & Insured · Connecticut</p>
+</div>
+
+<!-- NAV -->
+<nav id="mainnav">
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+        <path d="M10 2 L10 14 M7 11 L10 14 L13 11" stroke="#c4614a" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <span class="nav-logo-text">Xavie Painting</span>
+  </a>
+  <ul class="nav-mid">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#areas">CT Areas</a></li>
+  </ul>
+  <a class="nav-call" href="tel:+14752257180">📞 (475) 225-7180</a>
+  <button class="ham" id="hamBtn" aria-label="Open menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-blob" aria-hidden="true"></div>
+  <div class="drip-wrap" aria-hidden="true">
+    <div class="drip drip-1"></div>
+    <div class="drip drip-2"></div>
+    <div class="drip drip-3"></div>
+    <div class="drip drip-4"></div>
+  </div>
+  <div class="swatch-float sf-1" aria-hidden="true"></div>
+  <div class="swatch-float sf-2" aria-hidden="true"></div>
+  <div class="swatch-float sf-3" aria-hidden="true"></div>
+  <div class="swatch-float sf-4" aria-hidden="true"></div>
+  <span class="hero-ghost" aria-hidden="true">COLOR</span>
+
+  <div class="hero-content">
+    <div class="hero-left">
+      <div class="hero-eyebrow"><span></span>Connecticut's Finest Painting Contractor</div>
+      <h1 class="hero-h1">
+        We paint<br/>
+        <span class="ital">with soul.</span><br/>
+        <span class="light">Crafted in CT.</span>
+      </h1>
+    </div>
+    <div class="hero-right">
+      <p class="hero-desc">Interior & exterior painting, pressure washing, window cleaning, and housekeeping across Connecticut. Every project treated with obsessive care — call for your free estimate today.</p>
+      <div class="hero-btns">
+        <a class="btn-solid" href="tel:+14752257180"><span>📞 Free Estimate</span></a>
+        <a class="btn-out" href="#projects">Our Projects →</a>
+      </div>
+      <div class="hero-pills">
+        <span class="pill">Licensed & Insured</span>
+        <span class="pill">Free Estimates</span>
+        <span class="pill">All CT Areas</span>
+        <span class="pill">★★★★★ Rated</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span class="tick-item">Interior Painting CT <span class="tick-dot">◆</span></span>
+    <span class="tick-item">Exterior Painting CT <span class="tick-dot">◆</span></span>
+    <span class="tick-item">Pressure Washing <span class="tick-dot">◆</span></span>
+    <span class="tick-item">Window Cleaning <span class="tick-dot">◆</span></span>
+    <span class="tick-item">Housekeeping <span class="tick-dot">◆</span></span>
+    <span class="tick-item">Free Estimates <span class="tick-dot">◆</span></span>
+    <span class="tick-item">Licensed & Insured <span class="tick-dot">◆</span></span>
+    <span class="tick-item">(475) 225-7180 <span class="tick-dot">◆</span></span>
+    <span class="tick-item">Interior Painting CT <span class="tick-dot">◆</span></span>
+    <span class="tick-item">Exterior Painting CT <span class="tick-dot">◆</span></span>
+    <span class="tick-item">Pressure Washing <span class="tick-dot">◆</span></span>
+    <span class="tick-item">Window Cleaning <span class="tick-dot">◆</span></span>
+    <span class="tick-item">Housekeeping <span class="tick-dot">◆</span></span>
+    <span class="tick-item">Free Estimates <span class="tick-dot">◆</span></span>
+    <span class="tick-item">Licensed & Insured <span class="tick-dot">◆</span></span>
+    <span class="tick-item">(475) 225-7180 <span class="tick-dot">◆</span></span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="s-header r">
+    <div>
+      <p class="eyebrow">What We Offer</p>
+      <h2 class="section-h2">Every service<br/><em>your home</em><br/><span class="faint">deserves.</span></h2>
+    </div>
+    <p class="s-desc">From a fresh accent wall to a full exterior transformation — Xavie Painting delivers elite results on every single project across Connecticut. Licensed, insured, and obsessively detail-oriented.</p>
+  </div>
+  <div class="svcs">
+    <article class="svc svc-big r">
+      <span class="svc-n" aria-hidden="true">01</span>
+      <div class="svc-ibox">🖌️</div>
+      <h3 class="svc-name">Interior Painting — Connecticut's Trusted Choice</h3>
+      <p class="svc-body">From single rooms to entire homes, our interior painting service delivers flawless results with expert prep, precision edging, and premium finishes. Walls, ceilings, trim, doors — every surface treated with exacting care. Serving all CT towns.</p>
+      <span class="svc-arr">View service →</span>
+    </article>
+    <article class="svc r d1">
+      <span class="svc-n" aria-hidden="true">02</span>
+      <div class="svc-ibox">🏡</div>
+      <h3 class="svc-name">Exterior Painting</h3>
+      <p class="svc-body">Connecticut winters are unforgiving. We protect and beautify your home's exterior — siding, shutters, decks, fences, and trim — with weather-resistant premium paints built to last.</p>
+      <span class="svc-arr">Learn more →</span>
+    </article>
+    <article class="svc r d2">
+      <span class="svc-n" aria-hidden="true">03</span>
+      <div class="svc-ibox">💧</div>
+      <h3 class="svc-name">Pressure Washing</h3>
+      <p class="svc-body">Driveways, decks, siding, patios — we blast away years of grime, mold, and staining with professional equipment. The perfect prep step before any exterior paint job.</p>
+      <span class="svc-arr">Learn more →</span>
+    </article>
+    <article class="svc r d1">
+      <span class="svc-n" aria-hidden="true">04</span>
+      <div class="svc-ibox">🪟</div>
+      <h3 class="svc-name">Window Cleaning</h3>
+      <p class="svc-body">Streak-free window cleaning inside and out. We restore crystal clarity to every pane so natural light can flood back into your home. Available statewide.</p>
+      <span class="svc-arr">Learn more →</span>
+    </article>
+    <article class="svc r d2">
+      <span class="svc-n" aria-hidden="true">05</span>
+      <div class="svc-ibox">🏠</div>
+      <h3 class="svc-name">Housekeeping</h3>
+      <p class="svc-body">Complete home care beyond the brush. Post-paint deep cleans, regular housekeeping, and move-in/out service — we leave every room spotless and ready to enjoy.</p>
+      <span class="svc-arr">Learn more →</span>
+    </article>
+  </div>
+</section>
+
+<!-- HORIZONTAL PROJECTS -->
+<section id="projects">
+  <div class="proj-hd r">
+    <div>
+      <p class="eyebrow">Our Work</p>
+      <h2 class="section-h2">Projects that<br/><em>speak loudly.</em></h2>
+    </div>
+    <div class="drag-hint">
+      <span>Drag to explore</span>
+      <svg width="28" height="12" viewBox="0 0 28 12" fill="none">
+        <path d="M0 6H26M20 1L26 6L20 11" stroke="var(--ink3)" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+  <div class="proj-scroll-area">
+    <div class="proj-track" id="projTrack">
+
+      <div class="pcard">
+        <div class="pcard-inner">
+          <div class="room rc1">
+            <div class="room-bg"></div>
+            <div class="room-floor"></div>
+            <div class="room-left-wall"></div>
+            <div class="room-baseboard"></div>
+            <div class="furn" style="bottom:22%;left:calc(50% - 60px);">
+              <div class="sofa"></div>
+            </div>
+            <div class="plant"></div>
+          </div>
+        </div>
+        <div class="pcard-overlay"></div>
+        <div class="pcard-badge">Interior</div>
+        <div class="pcard-info">
+          <p class="pcard-tag">Residential · Living Room</p>
+          <h3 class="pcard-name">Warm Terracotta<br/>Living Space</h3>
+          <p class="pcard-loc">Stamford, Connecticut</p>
+        </div>
+      </div>
+
+      <div class="pcard">
+        <div class="pcard-inner">
+          <div class="room rc2">
+            <div class="room-bg"></div>
+            <div class="room-floor"></div>
+            <div class="room-left-wall"></div>
+            <div class="room-baseboard"></div>
+            <div class="plant" style="left:18%;right:auto;"></div>
+            <div class="lamp"></div>
+          </div>
+        </div>
+        <div class="pcard-overlay"></div>
+        <div class="pcard-badge">Exterior</div>
+        <div class="pcard-info">
+          <p class="pcard-tag">Residential · Full Exterior</p>
+          <h3 class="pcard-name">Sage Green<br/>Colonial Home</h3>
+          <p class="pcard-loc">Greenwich, Connecticut</p>
+        </div>
+      </div>
+
+      <div class="pcard">
+        <div class="pcard-inner">
+          <div class="room rc3">
+            <div class="room-bg"></div>
+            <div class="room-floor"></div>
+            <div class="room-left-wall"></div>
+            <div class="room-baseboard"></div>
+            <div class="easel"><div class="canvas-sq"></div></div>
+          </div>
+        </div>
+        <div class="pcard-overlay"></div>
+        <div class="pcard-badge">Interior</div>
+        <div class="pcard-info">
+          <p class="pcard-tag">Residential · Home Office</p>
+          <h3 class="pcard-name">Ocean Blue<br/>Workspace</h3>
+          <p class="pcard-loc">New Haven, Connecticut</p>
+        </div>
+      </div>
+
+      <div class="pcard">
+        <div class="pcard-inner">
+          <div class="room rc4">
+            <div class="room-bg"></div>
+            <div class="room-floor"></div>
+            <div class="room-left-wall"></div>
+            <div class="room-baseboard"></div>
+            <div class="furn" style="bottom:22%;left:calc(50% - 60px);">
+              <div class="sofa" style="background:rgba(0,0,0,0.18);"></div>
+            </div>
+          </div>
+        </div>
+        <div class="pcard-overlay"></div>
+        <div class="pcard-badge">Interior</div>
+        <div class="pcard-info">
+          <p class="pcard-tag">Residential · Dining Room</p>
+          <h3 class="pcard-name">Linen &amp; Cream<br/>Dining Space</h3>
+          <p class="pcard-loc">Hartford, Connecticut</p>
+        </div>
+      </div>
+
+      <div class="pcard">
+        <div class="pcard-inner">
+          <div class="room rc5">
+            <div class="room-bg"></div>
+            <div class="room-floor"></div>
+            <div class="room-left-wall"></div>
+            <div class="room-baseboard"></div>
+            <div class="plant" style="right:15%;left:auto;"></div>
+            <div class="lamp" style="right:28%;left:auto;"></div>
+          </div>
+        </div>
+        <div class="pcard-overlay"></div>
+        <div class="pcard-badge">Exterior</div>
+        <div class="pcard-info">
+          <p class="pcard-tag">Residential · Full House</p>
+          <h3 class="pcard-name">Soft Lavender<br/>Victorian Exterior</h3>
+          <p class="pcard-loc">Bridgeport, Connecticut</p>
+        </div>
+      </div>
+
+      <div class="pcard-cta">
+        <div class="pcard-cta-icon">🖌️</div>
+        <p class="pcard-cta-text">Your project<br/>is next.</p>
+        <a class="pcard-cta-btn" href="tel:+14752257180">Get Free Estimate →</a>
+      </div>
+
+    </div>
+    <div class="proj-prog">
+      <span class="prog-txt">Browsing</span>
+      <div class="prog-line"><div class="prog-fill" id="progFill"></div></div>
+      <span class="prog-txt" id="progCount">1 / 6</span>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="r">
+    <p class="eyebrow">Client Reviews</p>
+    <h2 class="section-h2">Words from<br/><em>happy clients.</em></h2>
+  </div>
+  <div class="testi-layout">
+    <div class="tcard r d1">
+      <span class="tcard-qmark" aria-hidden="true">"</span>
+      <div class="tcard-stars"><span class="tcard-star">★</span><span class="tcard-star">★</span><span class="tcard-star">★</span><span class="tcard-star">★</span><span class="tcard-star">★</span></div>
+      <p class="tcard-text">"Xavie repainted our entire first floor and the difference is night and day. He was on time every single day, protected everything, and the edges are so impossibly clean. We hired him back for the exterior a month later."</p>
+      <div class="tcard-author">
+        <div class="tcard-av">M</div>
+        <div>
+          <div class="tcard-name">Maria T.</div>
+          <div class="tcard-loc">Stamford, CT</div>
+        </div>
+        <span class="tcard-svc">Interior</span>
+      </div>
+    </div>
+    <div class="tcard r d2">
+      <span class="tcard-qmark" aria-hidden="true">"</span>
+      <div class="tcard-stars"><span class="tcard-star">★</span><span class="tcard-star">★</span><span class="tcard-star">★</span><span class="tcard-star">★</span><span class="tcard-star">★</span></div>
+      <p class="tcard-text">"The pressure washing alone was worth every penny. My driveway and deck look brand new. He cleaned all our windows after too — the whole property looks like we just moved in. Unbelievable transformation."</p>
+      <div class="tcard-author">
+        <div class="tcard-av">J</div>
+        <div>
+          <div class="tcard-name">James R.</div>
+          <div class="tcard-loc">Greenwich, CT</div>
+        </div>
+        <span class="tcard-svc">Pressure Wash</span>
+      </div>
+    </div>
+    <div class="tcard r d3">
+      <span class="tcard-qmark" aria-hidden="true">"</span>
+      <div class="tcard-stars"><span class="tcard-star">★</span><span class="tcard-star">★</span><span class="tcard-star">★</span><span class="tcard-star">★</span><span class="tcard-star">★</span></div>
+      <p class="tcard-text">"We needed our whole exterior done before winter. Fair quote, showed up exactly when he said, results exceeded our expectations. Professional, fast, and genuinely cares about doing outstanding work."</p>
+      <div class="tcard-author">
+        <div class="tcard-av">S</div>
+        <div>
+          <div class="tcard-name">Sandra K.</div>
+          <div class="tcard-loc">New Haven, CT</div>
+        </div>
+        <span class="tcard-svc">Exterior</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-visual r">
+    <div class="about-main-card">
+      <div class="awall">
+        <div class="awall-left"></div>
+        <div class="awall-light"></div>
+        <div class="awall-baseboard"></div>
+      </div>
+      <div class="about-accent-strip"></div>
+    </div>
+    <div class="about-corner-badge">
+      <div class="acb-num">CT</div>
+      <div class="acb-text">Licensed<br/>Contractor</div>
+    </div>
+    <div class="about-float-tag">Professional Painter</div>
+  </div>
+  <div class="about-content r d2">
+    <p class="eyebrow">About Xavie Painting</p>
+    <p class="about-quote">"I don't just paint walls. I <strong>transform</strong> how people feel inside their own homes."</p>
+    <p class="about-p">As a professional painter based in Connecticut, I bring an obsessive attention to detail to every single project — whether it's a single accent wall in Stamford or a full exterior repaint in New Haven. My commitment to quality means proper prep, premium materials, and a result you'll be proud of for years to come.</p>
+    <div class="checks">
+      <div class="chk"><span class="chk-icon">✓</span>Licensed & insured painting contractor in Connecticut</div>
+      <div class="chk"><span class="chk-icon">✓</span>Interior & exterior residential painting specialists</div>
+      <div class="chk"><span class="chk-icon">✓</span>Premium paint brands — Benjamin Moore, Sherwin-Williams</div>
+      <div class="chk"><span class="chk-icon">✓</span>Full surface prep before every single project</div>
+      <div class="chk"><span class="chk-icon">✓</span>Punctual, clean, and respectful of your home always</div>
+      <div class="chk"><span class="chk-icon">✓</span>Free honest estimates — no pressure, ever</div>
+    </div>
+    <a class="btn-solid" href="tel:+14752257180"><span>📞 (475) 225-7180 — Call Today</span></a>
+  </div>
+</section>
+
+<!-- AREAS -->
+<section id="areas">
+  <div class="areas-sticky r">
+    <p class="eyebrow">Where We Work</p>
+    <h2 class="section-h2">Serving all<br/>of <em>Connecticut.</em></h2>
+    <p class="areas-body">Based in CT, Xavie Painting proudly serves homeowners across the entire state — Fairfield County, New Haven County, Hartford County, and every town in between.</p>
+    <div class="call-box">
+      <p class="call-box-label">Call or text anytime</p>
+      <a class="call-box-num" href="tel:+14752257180">(475) 225-7180</a>
+    </div>
+  </div>
+  <div class="areas-grid r d2">
+    <div class="acell">Bridgeport</div>
+    <div class="acell">New Haven</div>
+    <div class="acell">Hartford</div>
+    <div class="acell">Stamford</div>
+    <div class="acell">Waterbury</div>
+    <div class="acell">Norwalk</div>
+    <div class="acell">Danbury</div>
+    <div class="acell">New Britain</div>
+    <div class="acell">Meriden</div>
+    <div class="acell">West Haven</div>
+    <div class="acell">Greenwich</div>
+    <div class="acell">Fairfield</div>
+    <div class="acell">Milford</div>
+    <div class="acell">Middletown</div>
+    <div class="acell">Shelton</div>
+    <div class="acell">New Milford</div>
+    <div class="acell">Bristol</div>
+    <div class="acell">Torrington</div>
+    <div class="acell">Naugatuck</div>
+    <div class="acell">All CT →</div>
+  </div>
+</section>
+
+<!-- FINALE CTA -->
+<section id="finale">
+  <div class="finale-bg-blob" aria-hidden="true"></div>
+  <span class="finale-ghost" aria-hidden="true">XAVIE</span>
+  <p class="finale-ey r">Ready to start?</p>
+  <h2 class="finale-h2 r">Let's make your<br/>home <em>beautiful.</em></h2>
+  <p class="finale-sub r">Free estimate · No obligation · Connecticut-wide</p>
+  <a class="finale-phone r" href="tel:+14752257180">(475) 225-7180</a>
+  <div class="finale-btns r">
+    <a class="btn-terra" href="tel:+14752257180">📞 Call for Free Estimate</a>
+    <a class="btn-outline-light" href="https://www.instagram.com/xavie_painting/" target="_blank" rel="noopener">◈ Follow on Instagram</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-top">
+    <div>
+      <div class="foot-brand">Xavie Painting</div>
+      <p class="foot-tag">Professional painting contractor serving homeowners across Connecticut. Interior, exterior, pressure washing, window cleaning & housekeeping.</p>
+      <a class="ig-btn" href="https://www.instagram.com/xavie_painting/" target="_blank" rel="noopener">◈ @xavie_painting</a>
+    </div>
+    <div>
+      <p class="foot-col-hd">Services</p>
+      <ul class="foot-list">
+        <li><a href="#services">Interior Painting CT</a></li>
+        <li><a href="#services">Exterior Painting CT</a></li>
+        <li><a href="#services">Pressure Washing CT</a></li>
+        <li><a href="#services">Window Cleaning CT</a></li>
+        <li><a href="#services">Housekeeping CT</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="foot-col-hd">Explore</p>
+      <ul class="foot-list">
+        <li><a href="#projects">Our Projects</a></li>
+        <li><a href="#about">About Xavie</a></li>
+        <li><a href="#testimonials">Client Reviews</a></li>
+        <li><a href="#areas">Service Areas</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="foot-col-hd">Contact</p>
+      <ul class="foot-list">
+        <li><a href="tel:+14752257180">(475) 225-7180</a></li>
+        <li><a href="https://www.instagram.com/xavie_painting/" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="#finale">Free Estimate</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <p class="foot-copy">© 2026 Xavie Painting · Connecticut · All Rights Reserved</p>
+    <p class="foot-seo">Painter near me · House painter CT · Painting contractor Connecticut · Exterior painting New Haven · Interior painter Stamford · Pressure washing Bridgeport CT</p>
+  </div>
+</footer>
+
+<script>
+/* CURSOR */
+const cur=document.getElementById('cur');
+const curRing=document.querySelector('#c-ring');
+let mx=0,my=0,rx=0,ry=0;
+if(window.matchMedia('(pointer:fine)').matches){
+  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+  (function raf(){rx+=(mx-rx)*0.1;ry+=(my-ry)*0.1;curRing.style.left=rx+'px';curRing.style.top=ry+'px';requestAnimationFrame(raf);})();
+  document.querySelectorAll('a,button').forEach(el=>{
+    el.addEventListener('mouseenter',()=>document.body.classList.add('cur-hover'));
+    el.addEventListener('mouseleave',()=>document.body.classList.remove('cur-hover'));
+  });
+}
+
+/* NAV SOLID */
+const nav=document.getElementById('mainnav');
+window.addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>60));
+
+/* HAMBURGER */
+const hamBtn=document.getElementById('hamBtn');
+const mobileMenu=document.getElementById('mobileMenu');
+let menuOpen=false;
+
+function openMenu(){
+  menuOpen=true;
+  hamBtn.classList.add('open');
+  mobileMenu.classList.add('open');
+  hamBtn.setAttribute('aria-expanded','true');
+  document.body.style.overflow='hidden';
+  nav.classList.add('solid');
+}
+function closeMenu(){
+  menuOpen=false;
+  hamBtn.classList.remove('open');
+  mobileMenu.classList.remove('open');
+  hamBtn.setAttribute('aria-expanded','false');
+  document.body.style.overflow='';
+}
+hamBtn.addEventListener('click',()=>menuOpen?closeMenu():openMenu());
+
+/* close on ESC */
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();});
+
+/* SCROLL REVEAL */
+const io=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}});},{threshold:0.08,rootMargin:'0px 0px -48px 0px'});
+document.querySelectorAll('.r').forEach(el=>io.observe(el));
+
+/* HORIZONTAL DRAG SCROLL */
+const track=document.getElementById('projTrack');
+const fill=document.getElementById('progFill');
+const cnt=document.getElementById('progCount');
+let down=false,startX,sl;
+const cw=404;
+track.addEventListener('mousedown',e=>{down=true;startX=e.pageX-track.offsetLeft;sl=track.scrollLeft;track.style.cursor='grabbing';});
+document.addEventListener('mouseup',()=>{down=false;track.style.cursor='grab';});
+track.addEventListener('mouseleave',()=>{down=false;});
+track.addEventListener('mousemove',e=>{if(!down)return;e.preventDefault();const x=e.pageX-track.offsetLeft;track.scrollLeft=sl-(x-startX)*1.2;});
+track.addEventListener('scroll',()=>{
+  const max=track.scrollWidth-track.clientWidth;
+  const p=max?track.scrollLeft/max*100:0;
+  fill.style.width=p+'%';
+  cnt.textContent=Math.min(Math.round(track.scrollLeft/cw)+1,6)+' / 6';
+});
+let ts=0,tsl=0;
+track.addEventListener('touchstart',e=>{ts=e.touches[0].clientX;tsl=track.scrollLeft;},{passive:true});
+track.addEventListener('touchmove',e=>{track.scrollLeft=tsl-(e.touches[0].clientX-ts);},{passive:true});
+</script>
+</body>
+</html>
